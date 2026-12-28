@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E0E0F" />
+  <title>Silvia35 Film Recipe</title>
+  <meta name="description" content="Tap to preview and load this custom 35mm film recipe live in Silvia35." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Silvia35" />
+  <meta property="og:title" content="Silvia35 Film Recipe" />
+  <meta property="og:description" content="Tap to open this custom film recipe directly in Silvia35." />
+  <style>
+    :root {
+      --bg: #0E0E0F;
+      --surface: #161618;
+      --elevated: #1F1F23;
+      --well: #28282E;
+      --border: #34343C;
+      --gold: #F5A623;
+      --gold-dim: rgba(245, 166, 35, 0.22);
+      --cream: #F2ECE1;
+      --muted: #9E9A92;
+      --subtle: #6B6862;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 32px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px 14px;
+    }
+    .wordmark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 26px;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+    }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: rgba(51, 35, 8, 0.9);
+      border: 1px solid rgba(245, 166, 35, 0.55);
+      border-radius: 999px;
+      padding: 6px 12px;
+      text-transform: uppercase;
+    }
+    .swatch {
+      margin: 0 22px;
+      height: 76px;
+      border-radius: 16px;
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.42));
+      pointer-events: none;
+    }
+    .pill {
+      position: relative;
+      z-index: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(14, 14, 15, 0.78);
+      color: var(--gold);
+    }
+    .pill.pack { color: var(--cream); font-size: 10px; }
+    .body {
+      padding: 18px 22px 22px;
+    }
+    .recipe-name {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    .base-stock {
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .desc {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .metric {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .metric.tuned {
+      border-color: rgba(245, 166, 35, 0.45);
+    }
+    .metric .k {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .metric .v {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .metric.tuned .v { color: var(--gold); }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      background: var(--gold);
+      color: #0E0E0F;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:active { opacity: 0.88; }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--elevated);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:active { opacity: 0.85; }
+    .code-well {
+      margin-top: 14px;
+      background: var(--well);
+      border: 1px solid rgba(245, 166, 35, 0.4);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--cream);
+      text-align: center;
+      word-break: break-all;
+      user-select: all;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      text-align: center;
+    }
+    .fallback-link {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .empty-state p {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="app"></main>
+  <script>
+    (function () {
+      const PACKAGE_ID = "com.aistudio.filmcam.vxrnkt";
+      const STOCKS = [
+        { code: "NAT",   name: "Natural RAW",    pack: "35MM CLASSICS",   s: "#5D6B75", e: "#C2C8CE", digi: false, desc: "Clean, unstyled output straight from the sensor with zero grain or color shift." },
+        { code: "P400",  name: "Portrait 400",   pack: "35MM CLASSICS",   s: "#7D5A3E", e: "#E7C49A", digi: false, desc: "Soft daylight look with creamy lifted shadows, gentle warmth, and flattering skin tones." },
+        { code: "S200",  name: "Summer 200",     pack: "35MM CLASSICS",   s: "#8D551E", e: "#F5C156", digi: false, desc: "Nostalgic sunlit amber with rich warm reds and a subtle darkroom fade." },
+        { code: "VS50",  name: "Vivid Slide 50", pack: "35MM CLASSICS",   s: "#1D5C63", e: "#E85D4A", digi: false, desc: "High-contrast slide character with deep blacks, bold skies, and fine grain." },
+        { code: "N800",  name: "Night Neon 800", pack: "NIGHT & MOOD",    s: "#143C4A", e: "#D9534F", digi: false, desc: "Cool cyan-blue shadows with a signature crimson glow blooming around bright night lights." },
+        { code: "EV400", name: "Evergreen 400",  pack: "NIGHT & MOOD",    s: "#1E4D3B", e: "#AAD2BA", digi: false, desc: "Crisp forest greens and cool-tinted shadows tuned for moody overcast frames." },
+        { code: "SM400", name: "Street Mono 400",pack: "NIGHT & MOOD",    s: "#1C1C1E", e: "#DADADA", digi: false, desc: "Classic monochrome silver look with deep shadows and punchy contrast." },
+        { code: "PH800", name: "Pinhole",        pack: "LO-FI LAB",       s: "#241B15", e: "#B39472", digi: false, desc: "Dreamy lensless vignette with soft corners and warm vintage patina." },
+        { code: "TY400", name: "Toy Cam 400",    pack: "LO-FI LAB",       s: "#154E7A", e: "#F06743", digi: false, desc: "Playful plastic-lens color shift with bold vignette and punchy saturation." },
+        { code: "VS400", name: "Violet Shift",   pack: "LO-FI LAB",       s: "#3E1C59", e: "#C47EE8", digi: false, desc: "Experimental magenta-violet palette tuned for surreal dusk and neon frames." },
+        { code: "RS200", name: "Redscale",       pack: "LO-FI LAB",       s: "#5C1108", e: "#F79B2E", digi: false, desc: "Back-exposed amber and crimson film emulsion with glowing golden highlights." },
+        { code: "XP400", name: "Cross Process",  pack: "LO-FI LAB",       s: "#0E4D4F", e: "#DFCC52", digi: false, desc: "Slide film developed in negative chemistry for electric cyan-yellow color shifts." },
+        { code: "WC01",  name: "Webcam '01",     pack: "DIGICAM ARCHIVE", s: "#1F3834", e: "#A9C7BA", digi: true,  desc: "Early-2000s CMOS webcam texture with cool teal highlights and soft detail." },
+        { code: "FP04",  name: "Flip Phone '04", pack: "DIGICAM ARCHIVE", s: "#262D52", e: "#A8B7DE", digi: true,  desc: "Mid-2000s flip phone sensor with nostalgic blue shadows and crunchy grain." },
+        { code: "CD06",  name: "Pocket CCD '06", pack: "DIGICAM ARCHIVE", s: "#6B4E2E", e: "#7AC7E8", digi: true,  desc: "Classic 2006 compact CCD warmth with crisp sky blues and vintage flash character." },
+        { code: "ND08",  name: "Night Digi '08", pack: "DIGICAM ARCHIVE", s: "#331838", e: "#7CE6FF", digi: true,  desc: "Late-2000s nightlife digital compact with electric cyan highlights and high-ISO grit." },
+        { code: "CM11",  name: "Compact '11",    pack: "DIGICAM ARCHIVE", s: "#233D47", e: "#E5A95C", digi: true,  desc: "Early-2010s pocket digital clarity with golden warmth and gentle contrast." }
+      ];
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch];
+        });
+      }
+
+      function extractCodeFromLocation() {
+        var params = new URLSearchParams(window.location.search);
+        var raw = params.get("c") || params.get("code") || window.location.hash.replace(/^#/, "") || "";
+        var m = raw.match(/[Ss]35-([A-Za-z0-9_-]{12,180})/);
+        return m ? "S35-" + m[1] : null;
+      }
+
+      function decodeS35Code(code) {
+        try {
+          var b64 = code.slice(4).replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4 !== 0) b64 += "=";
+          var bin = atob(b64);
+          if (bin.length < 9) return null;
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          if (bytes[0] !== 1) return null;
+          var stock = STOCKS[bytes[1]];
+          if (!stock) return null;
+          var signed = function (b) { return Math.round(((Math.min(254, b) - 127) / 127) * 100); };
+          var pct = function (b) { return Math.round((b / 255) * 100); };
+          var name = "";
+          if (bytes.length > 9) {
+            name = new TextDecoder("utf-8").decode(bytes.slice(9)).trim();
+          }
+          return {
+            code: code,
+            stock: stock,
+            name: name || stock.name,
+            warmth: signed(bytes[2]),
+            contrast: signed(bytes[3]),
+            saturation: signed(bytes[4]),
+            fade: pct(bytes[5]),
+            grain: pct(bytes[6]),
+            vignette: pct(bytes[7]),
+            halation: pct(bytes[8])
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function fmtSigned(n) { return n > 0 ? "+" + n : String(n); }
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone, function () { fallbackCopy(text, onDone); });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      var app = document.getElementById("app");
+      var code = extractCodeFromLocation();
+      var recipe = code ? decodeS35Code(code) : null;
+
+      if (!recipe) {
+        app.innerHTML =
+          '<div class="header"><span class="wordmark">Silvia35</span><span class="badge">FILM RECIPES</span></div>' +
+          '<div class="empty-state">' +
+          '<div class="recipe-name">Silvia35 Recipe Hub</div>' +
+          '<p>Open a shared Silvia35 recipe link to preview the film look and launch it directly into Silvia35.</p>' +
+          '</div>';
+        return;
+      }
+
+      document.title = recipe.name + " · Silvia35 Recipe";
+      var encodedCode = encodeURIComponent(recipe.code);
+      var intentUrl = "intent://recipe?code=" + encodedCode + "#Intent;scheme=silvia35;package=" + PACKAGE_ID + ";end";
+      var customSchemeUrl = "silvia35://recipe?code=" + encodedCode;
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
+      var primaryHref = isAndroid ? intentUrl : customSchemeUrl;
+
+      var metrics = [
+        { k: "WARMTH",     v: fmtSigned(recipe.warmth),     tuned: recipe.warmth !== 0 },
+        { k: "CONTRAST",   v: fmtSigned(recipe.contrast),   tuned: recipe.contrast !== 0 },
+        { k: "SATURATION", v: fmtSigned(recipe.saturation), tuned: recipe.saturation !== 0 },
+        { k: "FADE",       v: recipe.fade + "%",            tuned: recipe.fade > 0 },
+        { k: recipe.stock.digi ? "NOISE" : "GRAIN", v: recipe.grain + "%", tuned: false },
+        { k: "VIGNETTE",   v: recipe.vignette + "%",        tuned: false },
+        { k: "HALATION",   v: recipe.halation + "%",        tuned: recipe.halation > 0 }
+      ];
+
+      app.innerHTML =
+        '<div class="header">' +
+          '<span class="wordmark">Silvia35</span>' +
+          '<span class="badge">' + (recipe.stock.digi ? "DIGICAM RECIPE" : "FILM RECIPE") + '</span>' +
+        '</div>' +
+        '<div class="swatch" style="background: linear-gradient(135deg, ' + recipe.stock.s + ', ' + recipe.stock.e + ');">' +
+          '<span class="pill">' + escapeHtml(recipe.stock.code) + '</span>' +
+          '<span class="pill pack">' + escapeHtml(recipe.stock.pack) + '</span>' +
+        '</div>' +
+        '<div class="body">' +
+          '<h1 class="recipe-name">' + escapeHtml(recipe.name) + '</h1>' +
+          '<div class="base-stock">BASED ON ' + escapeHtml(recipe.stock.name) + '</div>' +
+          '<p class="desc">' + escapeHtml(recipe.stock.desc) + '</p>' +
+          '<div class="grid">' +
+            metrics.map(function (m) {
+              return '<div class="metric' + (m.tuned ? ' tuned' : '') + '"><span class="k">' + m.k + '</span><span class="v">' + m.v + '</span></div>';
+            }).join("") +
+          '</div>' +
+          '<div class="actions">' +
+            '<a class="btn-primary" id="openBtn" href="' + primaryHref + '">Open in Silvia35</a>' +
+            '<button class="btn-secondary" id="copyBtn" type="button">Copy Recipe Code</button>' +
+          '</div>' +
+          '<div class="code-well">' + escapeHtml(recipe.code) + '</div>' +
+          '<p class="hint">In-app browser blocking launch? Tap <strong>Copy Recipe Code</strong> and open Silvia35, or try <a class="fallback-link" href="' + customSchemeUrl + '">direct app link</a>.</p>' +
+        '</div>';
+
+      var copyBtn = document.getElementById("copyBtn");
+      copyBtn.addEventListener("click", function () {
+        copyText(recipe.code, function () {
+          copyBtn.textContent = "Copied! Open Silvia35 to load";
+          setTimeout(function () { copyBtn.textContent = "Copy Recipe Code"; }, 3000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
